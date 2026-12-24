@@ -231,13 +231,15 @@ interface RoomAccount {
   percent: number | undefined
 }
 
+// `workingIds`: the accounts with room that the space's sessions use, else `inUse` alone.
 export type AgentReserve = { vendor: AgentKind } & (
   | {
       state: 'room'
       inUse: RoomAccount
+      workingIds: string[]
       resting: { label: string; until: string | null }[]
     }
-  | { state: 'low'; inUse: RoomAccount; lastRoom: boolean }
+  | { state: 'low'; inUse: RoomAccount; workingIds: string[]; lastRoom: boolean }
   | { state: 'blocked'; freesAt: string | null }
 )
 
@@ -333,15 +335,16 @@ export function agentReserves(
       const freesAt = earliest(live.map(({ id, snapshot }) => freedAt(id, snapshot, frozen, now)))
       return [{ vendor, state: 'blocked', freesAt }]
     }
+    const workingIds = rooms.map(({ id }) => id).filter((id) => id === inUse.id || inUseIds.has(id))
     // A lone account is not "the last one left"; only the 80% rule warns about it.
     const lastRoom = rooms.length === 1 && own.length > 1
     if (lastRoom || rooms.every(({ percent }) => (percent ?? 0) >= LOW_PERCENT))
-      return [{ vendor, state: 'low', inUse, lastRoom }]
+      return [{ vendor, state: 'low', inUse, workingIds, lastRoom }]
     const resting = reached.map(({ label, snapshot }) => ({
       label,
       until: accountLimitReset(snapshot, now)
     }))
-    return [{ vendor, state: 'room', inUse, resting }]
+    return [{ vendor, state: 'room', inUse, workingIds, resting }]
   })
 }
 
@@ -591,7 +594,7 @@ export function busiestPercent(
   const shares = reserves.flatMap((reserve) =>
     accounts
       .filter(({ id, vendor }) =>
-        reserve.state === 'blocked' ? vendor === reserve.vendor : id === reserve.inUse.id
+        reserve.state === 'blocked' ? vendor === reserve.vendor : reserve.workingIds.includes(id)
       )
       .map((account) => {
         const { fiveHour, weekly } = limitsRow(account, now)
