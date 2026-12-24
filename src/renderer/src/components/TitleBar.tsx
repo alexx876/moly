@@ -28,7 +28,7 @@ export function TitleBar({ state }: { state: AppState }): React.JSX.Element {
   return (
     <header className="title-bar relative z-20 col-span-2 flex min-w-0 items-center">
       <div
-        className="flex h-full flex-none items-center overflow-hidden px-2.5"
+        className="flex h-full flex-none items-center px-2.5"
         style={{
           width: rail ? titleSpacerWidth(fullScreen, platform) : 'var(--sidebar-width)',
           paddingInline: rail ? 0 : undefined,

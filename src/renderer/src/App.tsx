@@ -33,7 +33,7 @@ import { Sidebar } from './components/Sidebar'
 import { TitleBar } from './components/TitleBar'
 import { UpdateCard } from './components/UpdateCard'
 import { SidebarResizer } from './components/SidebarResizer'
-import { SIDEBAR_SLIDE, railWidth } from './rail-width'
+import { SIDEBAR_SLIDE, railWidth, sidebarWidth } from './rail-width'
 import { hasSkillFlow } from './skill-flow-item'
 import { dialogOpen, isTextEntry } from './dom'
 import {
@@ -173,7 +173,7 @@ function AppView(): React.JSX.Element {
         {
           '--space-color': color === null ? 'var(--frame-neutral)' : `var(--space-${color})`,
           '--rail-width': `${railWidth(fullScreen, currentPlatform())}px`,
-          '--sidebar-width': `${state.settings.sidebarWidth}px`,
+          '--sidebar-width': sidebarWidth(state.settings.sidebarWidth),
           transition: `${spaceSwitchTransition('--space-color')}, grid-template-columns ${SIDEBAR_SLIDE}`,
           gridTemplateColumns: `var(${rail ? '--rail-width' : '--sidebar-width'}) minmax(0,1fr)`
         } as CSSProperties

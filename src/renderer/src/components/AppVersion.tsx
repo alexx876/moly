@@ -13,7 +13,7 @@ export function AppVersion(): React.JSX.Element | null {
       className="app-version"
       aria-label={t('settings.aboutVersion', { version: about.version })}
       aria-current={view === 'about' || view === 'changelog' ? 'page' : undefined}
-      title={t('settings.about')}
+      title={t('settings.aboutVersion', { version: about.version })}
       onClick={() => crossfade(() => openSettings('about'))}
     >
       {t('settings.version', { version: about.version })}

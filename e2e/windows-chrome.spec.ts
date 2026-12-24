@@ -91,6 +91,7 @@ test('the title bar leaves the caption buttons room and its menu reaches the app
       t('quit.restart'),
       t('menu.quit')
     ])
+    await expect(rows.last()).toBeInViewport({ ratio: 1 })
     await capture(page, info, 'menu-open')
     await page.keyboard.press('Escape')
     await expect(rows).toHaveCount(0)
@@ -148,8 +149,8 @@ test('every screen uses the Windows fonts and thin scrollbars', async () => {
       for (const theme of THEMES) {
         await setTheme(page, theme)
         const seen = await page.evaluate(() => {
-          const scroller = [...document.querySelectorAll('main *, nav :not(.space-tabs)')].find(
-            (element) => ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
+          const scroller = [...document.querySelectorAll('main *, nav *')].find((element) =>
+            ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
           )
           return {
             font: getComputedStyle(document.body).fontFamily,

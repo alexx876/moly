@@ -1,9 +1,10 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   DEFAULT_SIDEBAR_WIDTH,
   MAX_SIDEBAR_WIDTH,
   MIN_SIDEBAR_WIDTH
 } from '../../../shared/sidebar-width'
+import { sidebarWidth } from '../rail-width'
 import { run } from '../store'
 import { t } from '../strings/t'
 
@@ -13,12 +14,23 @@ const clamp = (width: number): number =>
   Math.min(MAX_SIDEBAR_WIDTH, Math.max(MIN_SIDEBAR_WIDTH, Math.round(width)))
 
 export function SidebarResizer({ width }: { width: number }): React.JSX.Element {
+  const handle = useRef<HTMLDivElement>(null)
   const dragged = useRef<number | null>(null)
   const save = (next: number): void => {
     if (next !== width) run(window.moly.updateSettings({ sidebarWidth: next }))
   }
+  // The shortcut can collapse the sidebar in the middle of a drag, which takes the handle away.
+  useEffect(() => {
+    const frame = handle.current?.parentElement
+    return () => {
+      frame?.removeAttribute('data-resizing')
+      if (dragged.current !== null)
+        run(window.moly.updateSettings({ sidebarWidth: dragged.current }))
+    }
+  }, [])
   return (
     <div
+      ref={handle}
       role="separator"
       aria-label={t('sidebar.resize')}
       aria-orientation="vertical"
@@ -37,7 +49,7 @@ export function SidebarResizer({ width }: { width: number }): React.JSX.Element 
         // Straight to the frame, so a drag does not draw the whole app again on every move.
         const frame = currentTarget.parentElement
         frame?.toggleAttribute('data-resizing', true)
-        frame?.style.setProperty('--sidebar-width', `${dragged.current}px`)
+        frame?.style.setProperty('--sidebar-width', sidebarWidth(dragged.current))
       }}
       onLostPointerCapture={(event) => {
         event.currentTarget.parentElement?.removeAttribute('data-resizing')

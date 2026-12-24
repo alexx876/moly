@@ -284,7 +284,7 @@
     padding: 0 3px;
     border: 1px solid var(--line-strong);
     border-radius: 4px;
-    color: var(--muted);
+    color: var(--fg-2);
     font: 11px/1 var(--font-mono);
   }
   .btn-primary kbd {
@@ -1671,8 +1671,10 @@
     margin: 0 8px 6px;
     padding: 3px 0;
     overflow-x: auto;
-    scrollbar-width: none;
     flex-shrink: 0;
+  }
+  :root:not([data-platform='windows']) .space-tabs {
+    scrollbar-width: none;
   }
   .space-tab {
     position: relative;
@@ -1806,8 +1808,12 @@
     display: flex;
     flex: none;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     padding: 6px 8px;
+  }
+  .sidebar-foot .usage-btn,
+  .sidebar-foot > .icon-btn + .app-version {
+    margin-left: auto;
   }
   .sidebar-foot .icon-btn.is-selected {
     background: var(--fill-2);
@@ -1847,7 +1853,12 @@
   .usage-dial.full > circle + circle {
     stroke: var(--st-error);
   }
+  /* The one part of the row that gives way when agent marks need the room. */
   .app-version {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     padding: 4px 6px;
     border-radius: 6px;
     font-size: 11.5px;
@@ -2018,12 +2029,14 @@
   }
   /* Near and at the limit differ by pattern, not only colour: stripes from 80%, cross-hatch at 100%. */
   .limits-popover .bar,
-  .bar.patterned {
+  .bar.patterned,
+  :root[data-theme='mono'] .bar {
     height: 6px;
     border-radius: 3px;
   }
   .limits-popover .bar.warn > span,
-  .bar.patterned.warn > span {
+  .bar.patterned.warn > span,
+  :root[data-theme='mono'] .bar.warn > span {
     background: repeating-linear-gradient(
       135deg,
       var(--st-paused) 0 3px,
@@ -2036,7 +2049,8 @@
       repeating-linear-gradient(135deg, var(--st-error) 0 1px, transparent 1px 3px),
       color-mix(in srgb, var(--st-error) 40%, transparent);
   }
-  .bar.patterned.full > span {
+  .bar.patterned.full > span,
+  :root[data-theme='mono'] .bar.full > span {
     background:
       repeating-linear-gradient(45deg, var(--st-paused) 0 1px, transparent 1px 3px),
       repeating-linear-gradient(135deg, var(--st-paused) 0 1px, transparent 1px 3px),

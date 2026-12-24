@@ -44,7 +44,6 @@ export function SidebarFoot({ state }: { state: AppState }): React.JSX.Element {
       >
         <Settings />
       </button>
-      <span className="ml-auto" />
       {space && <LimitsButton key={space.id} state={state} space={space} />}
       <AppVersion />
     </div>

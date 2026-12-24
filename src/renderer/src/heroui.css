@@ -1,10 +1,9 @@
-/* HeroUI's parts are imported one by one: its full sheet defines .input, .badge and .link and resets
+/* HeroUI's parts are imported one by one: its full sheet defines .input, .badge, .card and .link and resets
    the theme variables, all of which Moly already owns. */
 @import '@heroui/styles/themes/shared/theme.css';
 @import '@heroui/styles/utilities';
 @import '@heroui/styles/variants';
 @import '@heroui/styles/components/button.css' layer(components);
-@import '@heroui/styles/components/card.css' layer(components);
 
 @theme {
   --color-white: #ffffff;

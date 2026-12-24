@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { t } from '../src/renderer/src/strings/t'
+import { modBinding } from '../src/shared/shortcuts'
+import { hostPlatform } from '../tests/test-home'
 import { close, launch } from './launch'
 
 test('dragging the sidebar edge resizes it within its bounds and Settings keeps the width', async () => {
@@ -20,12 +22,10 @@ test('dragging the sidebar edge resizes it within its bounds and Settings keeps 
     await expect(edge).toHaveAttribute('aria-valuenow', '248')
     await drag(248, 340)
     await expect(edge).toHaveAttribute('aria-valuenow', '340')
-    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/r1.png` })
     await drag(340, 700)
     await expect(edge).toHaveAttribute('aria-valuenow', '420')
     await drag(420, 60)
     await expect(edge).toHaveAttribute('aria-valuenow', '220')
-    if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/r2.png` })
     await drag(220, 300)
     await expect(edge).toHaveAttribute('aria-valuenow', '300')
 
@@ -40,6 +40,16 @@ test('dragging the sidebar edge resizes it within its bounds and Settings keeps 
     await page.getByRole('button', { name: t('sidebar.expand'), exact: true }).click()
     await edge.dblclick()
     await expect(edge).toHaveAttribute('aria-valuenow', '248')
+
+    await page.mouse.move(248, 400)
+    await page.mouse.down()
+    await page.mouse.move(320, 400)
+    await page.keyboard.press(modBinding(hostPlatform, '\\'))
+    await expect(edge).toHaveCount(0)
+    await page.mouse.up()
+    await expect(page.locator('[data-resizing]')).toHaveCount(0)
+    await page.getByRole('button', { name: t('sidebar.expand'), exact: true }).click()
+    await expect(edge).toHaveAttribute('aria-valuenow', '320')
   } finally {
     await close(launched)
   }
