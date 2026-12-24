@@ -89,7 +89,9 @@ export const rest: Pick<Translation<'ru'>, KeysOf<'rest'>> = {
   },
   project: {
     openFolder: 'Открыть папку',
+    openFolderHint: 'Работа с кодом, который уже есть на этом компьютере',
     createNew: 'Создать проект',
+    createNewHint: 'Пустая папка и новый git-репозиторий',
     name: 'Название проекта',
     shownName: 'Название',
     shownNameLine: 'Видно только в Moly; папка сохраняет своё имя.',
@@ -129,6 +131,7 @@ export const rest: Pick<Translation<'ru'>, KeysOf<'rest'>> = {
     },
     boardAll: 'Доска · Все пространства',
     boardAndSpaces: 'Доска и пространства',
+    work: 'Доска и чаты',
     createSpace: 'Создать пространство…',
     search: 'Поиск',
     placeNeedsYou: '{name}: ждёт вас',

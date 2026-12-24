@@ -87,7 +87,9 @@ export const rest: Pick<Translation<'fr'>, KeysOf<'rest'>> = {
   },
   project: {
     openFolder: 'Ouvrir un dossier',
+    openFolderHint: 'Travaillez sur du code déjà présent sur cet ordinateur',
     createNew: 'Créer un projet',
+    createNewHint: 'Commencez avec un dossier vide et un nouveau dépôt git',
     name: 'Nom du projet',
     shownName: 'Nom',
     shownNameLine: 'Visible uniquement dans Moly ; le dossier garde son nom.',
@@ -128,6 +130,7 @@ export const rest: Pick<Translation<'fr'>, KeysOf<'rest'>> = {
     },
     boardAll: 'Tableau · Tous les espaces',
     boardAndSpaces: 'Tableau et espaces',
+    work: 'Tableau et chats',
     createSpace: 'Créer un espace…',
     search: 'Rechercher',
     placeNeedsYou: '{name}, vous attend',

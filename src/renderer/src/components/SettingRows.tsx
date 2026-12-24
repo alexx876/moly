@@ -1,3 +1,4 @@
+import { Card } from '@heroui/react/card'
 import { useId, useState, type KeyboardEvent, type ReactNode, type Ref } from 'react'
 import { moveActive } from '../skill-menu'
 
@@ -101,9 +102,9 @@ export function RowGroup({
 }): React.JSX.Element {
   return (
     <section ref={ref} className="mt-5 first:mt-1">
-      {title && <h2 className="mb-1.5 text-xs font-semibold text-muted">{title}</h2>}
+      {title && <h2 className="mb-2 text-[13px] font-semibold text-fg">{title}</h2>}
       {lead && <p className="mb-2 max-w-[600px] text-xs leading-[18px] text-muted">{lead}</p>}
-      <div className="divide-y divide-line rounded-[10px] border border-line">{children}</div>
+      <Card className="gap-0 divide-y divide-line rounded-[14px] p-0">{children}</Card>
     </section>
   )
 }

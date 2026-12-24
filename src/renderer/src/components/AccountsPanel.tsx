@@ -1,3 +1,4 @@
+import { Button } from '@heroui/react/button'
 import { Plus } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import {
@@ -192,7 +193,7 @@ function AccountItem({
     <li
       data-account-id={row.id}
       tabIndex={-1}
-      className={`grid min-h-9 grid-cols-[minmax(0,1fr)_6.5rem_9.75rem] items-start gap-x-3 border-t border-line py-2 text-[13px] font-normal ${highlighted ? 'bg-fill outline outline-2 outline-[var(--focus)]' : ''}`}
+      className={`grid min-h-9 grid-cols-[minmax(0,1fr)_7rem_10.5rem] items-start gap-x-3 border-t border-line py-2 text-[13px] font-normal ${highlighted ? 'bg-fill outline outline-2 outline-[var(--focus)]' : ''}`}
     >
       <div className="min-w-0">
         <p className="flex min-h-6 items-center gap-2">
@@ -303,9 +304,9 @@ function AccountItem({
       )}
       {confirming ? (
         <div role="group" aria-label={removeLabel} className="flex justify-end gap-2">
-          <button type="button" className="btn" onClick={() => setConfirming(false)}>
+          <Button size="sm" variant="tertiary" onPress={() => setConfirming(false)}>
             {t('common.cancel')}
-          </button>
+          </Button>
           <button
             type="button"
             className="btn btn-primary"
@@ -323,14 +324,14 @@ function AccountItem({
       ) : (
         <div className="flex justify-end gap-2">
           {needsSignIn && (
-            <button
-              type="button"
-              className="btn"
-              disabled={busy}
-              onClick={() => startAccountLogin(kind, { accountId: row.id })}
+            <Button
+              size="sm"
+              variant="tertiary"
+              isDisabled={busy}
+              onPress={() => startAccountLogin(kind, { accountId: row.id })}
             >
               {t('accounts.signInAgain')}
-            </button>
+            </Button>
           )}
           <button
             type="button"
@@ -360,13 +361,13 @@ export function LoginNotice({
   if (login.status === 'starting' || login.status === 'waiting') {
     const prompt = login.status === 'waiting' ? login.prompt : undefined
     const cancel = login.status === 'waiting' && (
-      <button
-        type="button"
-        className="btn"
-        onClick={() => run(window.moly.cancelAccountLogin(login.loginId))}
+      <Button
+        size="sm"
+        variant="tertiary"
+        onPress={() => run(window.moly.cancelAccountLogin(login.loginId))}
       >
         {t('common.cancel')}
-      </button>
+      </Button>
     )
     return (
       <div role="status" className="flex items-start gap-2 text-xs text-muted">
@@ -391,20 +392,20 @@ export function LoginNotice({
               {prompt.code ? (
                 <div className="flex items-center gap-2">
                   <span className="num text-[13px] font-medium text-fg">{prompt.code}</span>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => run(navigator.clipboard.writeText(prompt.code ?? ''))}
+                  <Button
+                    size="sm"
+                    variant="tertiary"
+                    onPress={() => run(navigator.clipboard.writeText(prompt.code ?? ''))}
                   >
                     {t('accounts.copyCode')}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    onClick={() => run(window.moly.openAccountLoginPage(login.loginId))}
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="tertiary"
+                    onPress={() => run(window.moly.openAccountLoginPage(login.loginId))}
                   >
                     {t('accounts.openGithub')}
-                  </button>
+                  </Button>
                   {cancel}
                 </div>
               ) : (
@@ -565,18 +566,18 @@ function AccountGroup({
               onChange={(event) => setLabel(event.target.value)}
             />
           )}
-          <button
-            type="button"
-            className="btn"
-            disabled={busy}
-            onClick={() => {
+          <Button
+            size="sm"
+            variant="tertiary"
+            isDisabled={busy}
+            onPress={() => {
               startAccountLogin(kind, { label: label.trim() || undefined })
               setLabel('')
             }}
           >
             <Plus />
             {t('accounts.add')}
-          </button>
+          </Button>
         </div>
       )}
       {login && !isKeyed(kind) && (
@@ -620,15 +621,15 @@ function GhLoginOffers({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {logins.map((login) => (
-        <button
+        <Button
           key={login}
-          type="button"
-          className="btn btn-primary"
-          disabled={busy}
-          onClick={() => startAccountLogin('github', { ghLogin: login })}
+          size="sm"
+          variant="primary"
+          isDisabled={busy}
+          onPress={() => startAccountLogin('github', { ghLogin: login })}
         >
           {t('accounts.ghConnect', { login })}
-        </button>
+        </Button>
       ))}
       <span className="text-xs text-muted">{t('accounts.ghConnectHint')}</span>
     </div>
@@ -676,15 +677,15 @@ function KeyedAccountForm({ kind, busy }: { kind: KeyedKind; busy: boolean }): R
             onChange={(event) => setValues({ ...values, [field.name]: event.target.value })}
           />
         ))}
-        <button
-          type="button"
-          className="btn"
-          disabled={busy || saving || Object.values(values).some((value) => !value.trim())}
-          onClick={() => void add()}
+        <Button
+          size="sm"
+          variant="tertiary"
+          isDisabled={busy || saving || Object.values(values).some((value) => !value.trim())}
+          onPress={() => void add()}
         >
           <Plus />
           {t('accounts.add')}
-        </button>
+        </Button>
       </div>
       {error && (
         <p role="alert" className="text-xs text-st-error">
@@ -769,7 +770,7 @@ function DefaultLoginItem({
       data-default-login={vendor}
       data-account-id={id}
       tabIndex={-1}
-      className={`grid min-h-9 grid-cols-[minmax(0,1fr)_6.5rem_9.75rem] items-start gap-x-3 border-t border-line py-2 text-[13px] font-normal ${highlighted ? 'bg-fill outline outline-2 outline-[var(--focus)]' : ''}`}
+      className={`grid min-h-9 grid-cols-[minmax(0,1fr)_7rem_10.5rem] items-start gap-x-3 border-t border-line py-2 text-[13px] font-normal ${highlighted ? 'bg-fill outline outline-2 outline-[var(--focus)]' : ''}`}
     >
       <div className="min-w-0">
         <p className="flex min-h-6 items-center gap-2">
@@ -816,7 +817,7 @@ export function AccountsPanel({ state }: { state: AppState }): React.JSX.Element
     <div ref={panelRef} className="grid w-full gap-4">
       <p className="text-xs text-muted">{t('accounts.lead')}</p>
       <LimitsTable state={state} />
-      <section className="grid gap-1.5 rounded-lg border border-line bg-fill p-3 text-xs">
+      <section className="card grid gap-1.5 p-4 text-xs">
         <div className="flex items-start justify-between gap-4">
           <div className="grid gap-0.5">
             <h3 className="text-[13px] font-medium text-fg">{t('limits.startWindow')}</h3>

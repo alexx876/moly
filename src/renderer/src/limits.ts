@@ -580,3 +580,24 @@ export function windowPace(
   const duration = (window === 'fiveHour' ? 5 : 7 * 24) * 3_600_000
   return Math.max(0, Math.min(100, (1 - (Date.parse(resetsAt) - now.getTime()) / duration) * 100))
 }
+
+// The highest used share among the accounts the agents work on now; an agent with no room left counts
+// by its fullest account.
+export function busiestPercent(
+  accounts: BoardAccount[],
+  reserves: AgentReserve[],
+  now: Date
+): number | undefined {
+  const shares = reserves.flatMap((reserve) =>
+    accounts
+      .filter(({ id, vendor }) =>
+        reserve.state === 'blocked' ? vendor === reserve.vendor : id === reserve.inUse.id
+      )
+      .map((account) => {
+        const { fiveHour, weekly } = limitsRow(account, now)
+        return tightestPercent(account.vendor, fiveHour, weekly)
+      })
+      .filter((percent) => percent !== undefined)
+  )
+  return shares.length ? Math.max(...shares) : undefined
+}

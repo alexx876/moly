@@ -1,5 +1,6 @@
 import github from '@lobehub/icons-static-svg/icons/github.svg'
 import { Clapperboard } from 'lucide-react'
+import { Card } from '@heroui/react/card'
 import jira from 'simple-icons/icons/jira.svg'
 import linear from 'simple-icons/icons/linear.svg'
 import type { AccountKind } from '../../../shared/types'
@@ -38,12 +39,14 @@ export function AccountSection({
   children: React.ReactNode
 }): React.JSX.Element {
   return (
-    <section aria-label={title} className="grid gap-2 rounded-lg border border-line p-3">
-      <h3 className="flex items-center gap-2 text-[13px] font-medium text-fg">
-        <ServiceLogo service={service} />
-        {title}
-      </h3>
-      {children}
+    <section aria-label={title}>
+      <Card className="gap-2 rounded-[14px]">
+        <h3 className="flex items-center gap-2 text-[13px] font-medium text-fg">
+          <ServiceLogo service={service} />
+          {title}
+        </h3>
+        {children}
+      </Card>
     </section>
   )
 }

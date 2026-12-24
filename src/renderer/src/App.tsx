@@ -32,7 +32,7 @@ import { SkillsScreen } from './components/skills/SkillsScreen'
 import { Sidebar } from './components/Sidebar'
 import { TitleBar } from './components/TitleBar'
 import { UpdateCard } from './components/UpdateCard'
-import { sidebarColumn } from './rail-width'
+import { SIDEBAR_SLIDE, sidebarColumn } from './rail-width'
 import { hasSkillFlow } from './skill-flow-item'
 import { dialogOpen, isTextEntry } from './dom'
 import {
@@ -160,6 +160,7 @@ function AppView(): React.JSX.Element {
     ? state.projects.find(({ id }) => id === task.projectId)
     : undefined
   const color = backdropColor(state, {
+    emptySpaceId,
     selectedSessionId,
     settingsView,
     settingsSpaceId,
@@ -170,7 +171,8 @@ function AppView(): React.JSX.Element {
       style={
         {
           '--space-color': color === null ? 'var(--frame-neutral)' : `var(--space-${color})`,
-          transition: spaceSwitchTransition('--space-color'),
+          '--rail-width': `${sidebarColumn(true, fullScreen, currentPlatform())}px`,
+          transition: `${spaceSwitchTransition('--space-color')}, grid-template-columns ${SIDEBAR_SLIDE}`,
           gridTemplateColumns: `${sidebarColumn(rail, fullScreen, currentPlatform())}px minmax(0,1fr)`
         } as CSSProperties
       }

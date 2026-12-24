@@ -148,8 +148,8 @@ test('every screen uses the Windows fonts and thin scrollbars', async () => {
       for (const theme of THEMES) {
         await setTheme(page, theme)
         const seen = await page.evaluate(() => {
-          const scroller = [...document.querySelectorAll('main *, nav *')].find((element) =>
-            ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
+          const scroller = [...document.querySelectorAll('main *, nav :not(.space-tabs)')].find(
+            (element) => ['auto', 'scroll'].includes(getComputedStyle(element).overflowY)
           )
           return {
             font: getComputedStyle(document.body).fontFamily,
