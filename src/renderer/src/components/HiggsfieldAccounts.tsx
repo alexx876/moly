@@ -1,4 +1,3 @@
-import { Button } from '@heroui/react/button'
 import { Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import type { HiggsfieldStatus } from '../../../shared/higgsfield'
@@ -68,28 +67,28 @@ function HiggsfieldRow({
       </span>
       {confirming ? (
         <div role="group" aria-label={t('accounts.remove')} className="flex justify-end gap-2">
-          <Button size="sm" variant="tertiary" onPress={() => setConfirming(false)}>
+          <button type="button" className="btn" onClick={() => setConfirming(false)}>
             {t('common.cancel')}
-          </Button>
-          <Button size="sm" variant="primary" onPress={() => void remove()}>
+          </button>
+          <button type="button" className="btn btn-primary" onClick={() => void remove()}>
             {t('accounts.remove')}
-          </Button>
+          </button>
         </div>
       ) : (
         <div className="flex justify-end gap-2">
           {(status === 'signedOut' || status === 'unreachable') && (
-            <Button
-              size="sm"
-              variant="tertiary"
-              isDisabled={signingIn}
-              onPress={() => signIn(() => window.moly.signInHiggsfieldAgain(account.id))}
+            <button
+              type="button"
+              className="btn"
+              disabled={signingIn}
+              onClick={() => signIn(() => window.moly.signInHiggsfieldAgain(account.id))}
             >
               {t('accounts.signInAgain')}
-            </Button>
+            </button>
           )}
-          <Button size="sm" variant="ghost" onPress={() => setConfirming(true)}>
+          <button type="button" className="btn btn-ghost" onClick={() => setConfirming(true)}>
             {t('accounts.remove')}
-          </Button>
+          </button>
         </div>
       )}
     </li>
@@ -130,28 +129,28 @@ export function HiggsfieldAccounts({
         <div role="status" className="flex min-h-6 items-center gap-2 text-xs text-muted">
           <StatusGlyph state="running" />
           {t('higgsfield.waiting')}
-          <Button
-            size="sm"
-            variant="tertiary"
-            onPress={() => {
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
               window.moly
                 .cancelHiggsfieldSignIn()
                 .catch((failure: unknown) => setError(errorMessage(failure)))
             }}
           >
             {t('common.cancel')}
-          </Button>
+          </button>
         </div>
       ) : (
         <div className="flex items-center gap-2">
-          <Button
-            size="sm"
-            variant="tertiary"
-            onPress={() => signIn(() => window.moly.addHiggsfieldAccount())}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => signIn(() => window.moly.addHiggsfieldAccount())}
           >
             <Plus />
             {t('higgsfield.add')}
-          </Button>
+          </button>
         </div>
       )}
       {error && (

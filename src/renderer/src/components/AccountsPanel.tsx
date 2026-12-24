@@ -1,4 +1,3 @@
-import { Button } from '@heroui/react/button'
 import { Plus } from 'lucide-react'
 import { useEffect, useId, useRef, useState } from 'react'
 import {
@@ -304,9 +303,9 @@ function AccountItem({
       )}
       {confirming ? (
         <div role="group" aria-label={removeLabel} className="flex justify-end gap-2">
-          <Button size="sm" variant="tertiary" onPress={() => setConfirming(false)}>
+          <button type="button" className="btn" onClick={() => setConfirming(false)}>
             {t('common.cancel')}
-          </Button>
+          </button>
           <button
             type="button"
             className="btn btn-primary"
@@ -324,14 +323,14 @@ function AccountItem({
       ) : (
         <div className="flex justify-end gap-2">
           {needsSignIn && (
-            <Button
-              size="sm"
-              variant="tertiary"
-              isDisabled={busy}
-              onPress={() => startAccountLogin(kind, { accountId: row.id })}
+            <button
+              type="button"
+              className="btn"
+              disabled={busy}
+              onClick={() => startAccountLogin(kind, { accountId: row.id })}
             >
               {t('accounts.signInAgain')}
-            </Button>
+            </button>
           )}
           <button
             type="button"
@@ -361,13 +360,13 @@ export function LoginNotice({
   if (login.status === 'starting' || login.status === 'waiting') {
     const prompt = login.status === 'waiting' ? login.prompt : undefined
     const cancel = login.status === 'waiting' && (
-      <Button
-        size="sm"
-        variant="tertiary"
-        onPress={() => run(window.moly.cancelAccountLogin(login.loginId))}
+      <button
+        type="button"
+        className="btn"
+        onClick={() => run(window.moly.cancelAccountLogin(login.loginId))}
       >
         {t('common.cancel')}
-      </Button>
+      </button>
     )
     return (
       <div role="status" className="flex items-start gap-2 text-xs text-muted">
@@ -392,20 +391,20 @@ export function LoginNotice({
               {prompt.code ? (
                 <div className="flex items-center gap-2">
                   <span className="num text-[13px] font-medium text-fg">{prompt.code}</span>
-                  <Button
-                    size="sm"
-                    variant="tertiary"
-                    onPress={() => run(navigator.clipboard.writeText(prompt.code ?? ''))}
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => run(navigator.clipboard.writeText(prompt.code ?? ''))}
                   >
                     {t('accounts.copyCode')}
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="tertiary"
-                    onPress={() => run(window.moly.openAccountLoginPage(login.loginId))}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn"
+                    onClick={() => run(window.moly.openAccountLoginPage(login.loginId))}
                   >
                     {t('accounts.openGithub')}
-                  </Button>
+                  </button>
                   {cancel}
                 </div>
               ) : (
@@ -566,18 +565,18 @@ function AccountGroup({
               onChange={(event) => setLabel(event.target.value)}
             />
           )}
-          <Button
-            size="sm"
-            variant="tertiary"
-            isDisabled={busy}
-            onPress={() => {
+          <button
+            type="button"
+            className="btn"
+            disabled={busy}
+            onClick={() => {
               startAccountLogin(kind, { label: label.trim() || undefined })
               setLabel('')
             }}
           >
             <Plus />
             {t('accounts.add')}
-          </Button>
+          </button>
         </div>
       )}
       {login && !isKeyed(kind) && (
@@ -621,15 +620,15 @@ function GhLoginOffers({
   return (
     <div className="flex flex-wrap items-center gap-2">
       {logins.map((login) => (
-        <Button
+        <button
           key={login}
-          size="sm"
-          variant="primary"
-          isDisabled={busy}
-          onPress={() => startAccountLogin('github', { ghLogin: login })}
+          type="button"
+          className="btn btn-primary"
+          disabled={busy}
+          onClick={() => startAccountLogin('github', { ghLogin: login })}
         >
           {t('accounts.ghConnect', { login })}
-        </Button>
+        </button>
       ))}
       <span className="text-xs text-muted">{t('accounts.ghConnectHint')}</span>
     </div>
@@ -677,15 +676,15 @@ function KeyedAccountForm({ kind, busy }: { kind: KeyedKind; busy: boolean }): R
             onChange={(event) => setValues({ ...values, [field.name]: event.target.value })}
           />
         ))}
-        <Button
-          size="sm"
-          variant="tertiary"
-          isDisabled={busy || saving || Object.values(values).some((value) => !value.trim())}
-          onPress={() => void add()}
+        <button
+          type="button"
+          className="btn"
+          disabled={busy || saving || Object.values(values).some((value) => !value.trim())}
+          onClick={() => void add()}
         >
           <Plus />
           {t('accounts.add')}
-        </Button>
+        </button>
       </div>
       {error && (
         <p role="alert" className="text-xs text-st-error">

@@ -1,11 +1,15 @@
 @import 'tailwindcss';
-@import './heroui.css';
 @import './theme.css';
 @import './markdown.css';
 @import './skills.css';
 @import './settings.css';
 @import './star.css';
 @config '../../../tailwind.config.js';
+
+@theme {
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
 
 /* Registered as a color so the window frame can transition between spaces. */
 @property --space-color {
@@ -140,7 +144,7 @@
     transition: background-color 140ms var(--ease);
   }
   .search:hover {
-    background: var(--default-hover);
+    background: var(--fill-3);
   }
   .search svg {
     width: 14px;
@@ -222,14 +226,14 @@
       transform 200ms var(--ease);
   }
   .btn:hover {
-    background: var(--default-hover);
+    background: var(--fill-3);
   }
   /* A menu is placed by its trigger's box, so a trigger keeps its size. */
   .btn:active:not([aria-haspopup]) {
     transform: scale(0.97);
   }
   .btn[aria-expanded='true'] {
-    background: var(--default-hover);
+    background: var(--fill-3);
   }
   .btn:disabled {
     opacity: 0.5;
@@ -497,7 +501,7 @@
     background: var(--fill-2);
   }
   .row:active {
-    background: var(--default-hover);
+    background: var(--fill-3);
   }
   .row-open {
     position: absolute;
@@ -670,7 +674,7 @@
     background: var(--fill-2);
   }
   .choice-card:active {
-    background: var(--default-hover);
+    background: var(--fill-3);
   }
   .choice-card:disabled {
     opacity: 0.5;

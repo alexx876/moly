@@ -213,6 +213,11 @@
   --space-9: #aaaaaa;
 }
 
+:root,
+[data-theme] {
+  --fill-3: color-mix(in srgb, var(--fill-2), var(--fg) 6%);
+}
+
 :is([data-theme='mono'], [data-theme='aurora']) .toggle:not([aria-checked='true'])::after {
   background: var(--muted);
 }
