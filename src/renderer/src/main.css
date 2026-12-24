@@ -1766,8 +1766,35 @@
   }
   /* The frame keeps 8px under the working card; the sidebar runs to the window's edge. */
   .window-frame > nav {
-    min-width: 248px;
+    min-width: var(--sidebar-width);
     margin-bottom: -8px;
+  }
+  .window-frame[data-resizing],
+  .window-frame[data-resizing] > .title-bar > * {
+    transition: none !important;
+  }
+  .sidebar-resizer {
+    position: fixed;
+    top: 52px;
+    bottom: 0;
+    left: calc(var(--sidebar-width) - 4px);
+    z-index: 10;
+    width: 8px;
+    outline: none;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .sidebar-resizer::after {
+    position: absolute;
+    inset: 12px 3px;
+    border-radius: 1px;
+    background: var(--accent);
+    content: '';
+    opacity: 0;
+    transition: opacity 140ms var(--ease);
+  }
+  .sidebar-resizer:is(:hover, :active, :focus-visible)::after {
+    opacity: 0.6;
   }
   /* Holds its place while the column beside it slides. */
   .window-frame > .side-rail {

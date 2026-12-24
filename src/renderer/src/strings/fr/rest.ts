@@ -128,6 +128,7 @@ export const rest: Pick<Translation<'fr'>, KeysOf<'rest'>> = {
       title: 'La barre latérale n’a pas pu s’afficher',
       body: 'Le reste de Moly continue de fonctionner.'
     },
+    resize: 'Redimensionner la barre latérale',
     boardAll: 'Tableau · Tous les espaces',
     boardAndSpaces: 'Tableau et espaces',
     work: 'Tableau et chats',

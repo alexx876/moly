@@ -4,9 +4,8 @@ import { PanelLeft, Search } from 'lucide-react'
 import { projectOfSession } from '../../../shared/sessions'
 import type { AppState } from '../../../shared/types'
 import { railShown, toggleSidebar, useMoly } from '../store'
-import { SIDEBAR_SLIDE, SIDEBAR_WIDTH, titleSpacerWidth } from '../rail-width'
+import { SIDEBAR_SLIDE, titleSpacerWidth } from '../rail-width'
 import { t } from '../strings/t'
-import { AppVersion } from './AppVersion'
 import { BoardTitle } from './BoardTitle'
 import { SessionHeader } from './SessionHeader'
 import { SessionTitle } from './SessionTitle'
@@ -31,7 +30,7 @@ export function TitleBar({ state }: { state: AppState }): React.JSX.Element {
       <div
         className="flex h-full flex-none items-center overflow-hidden px-2.5"
         style={{
-          width: rail ? titleSpacerWidth(fullScreen, platform) : SIDEBAR_WIDTH,
+          width: rail ? titleSpacerWidth(fullScreen, platform) : 'var(--sidebar-width)',
           paddingInline: rail ? 0 : undefined,
           justifyContent: rail ? 'center' : undefined,
           transition: `width ${SIDEBAR_SLIDE}`
@@ -39,18 +38,15 @@ export function TitleBar({ state }: { state: AppState }): React.JSX.Element {
       >
         {windows && <WindowMenu />}
         {!rail && (
-          <div className="ml-auto flex items-center gap-1">
-            <AppVersion />
-            <button
-              type="button"
-              className="icon-btn"
-              aria-label={t('sidebar.search')}
-              title={shortcutTooltip(t('sidebar.search'), state.settings.shortcuts.palette)}
-              onClick={() => openPalette()}
-            >
-              <Search />
-            </button>
-          </div>
+          <button
+            type="button"
+            className="icon-btn ml-auto"
+            aria-label={t('sidebar.search')}
+            title={shortcutTooltip(t('sidebar.search'), state.settings.shortcuts.palette)}
+            onClick={() => openPalette()}
+          >
+            <Search />
+          </button>
         )}
       </div>
       <div

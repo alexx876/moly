@@ -32,7 +32,8 @@ import { SkillsScreen } from './components/skills/SkillsScreen'
 import { Sidebar } from './components/Sidebar'
 import { TitleBar } from './components/TitleBar'
 import { UpdateCard } from './components/UpdateCard'
-import { SIDEBAR_SLIDE, sidebarColumn } from './rail-width'
+import { SidebarResizer } from './components/SidebarResizer'
+import { SIDEBAR_SLIDE, railWidth } from './rail-width'
 import { hasSkillFlow } from './skill-flow-item'
 import { dialogOpen, isTextEntry } from './dom'
 import {
@@ -171,9 +172,10 @@ function AppView(): React.JSX.Element {
       style={
         {
           '--space-color': color === null ? 'var(--frame-neutral)' : `var(--space-${color})`,
-          '--rail-width': `${sidebarColumn(true, fullScreen, currentPlatform())}px`,
+          '--rail-width': `${railWidth(fullScreen, currentPlatform())}px`,
+          '--sidebar-width': `${state.settings.sidebarWidth}px`,
           transition: `${spaceSwitchTransition('--space-color')}, grid-template-columns ${SIDEBAR_SLIDE}`,
-          gridTemplateColumns: `${sidebarColumn(rail, fullScreen, currentPlatform())}px minmax(0,1fr)`
+          gridTemplateColumns: `var(${rail ? '--rail-width' : '--sidebar-width'}) minmax(0,1fr)`
         } as CSSProperties
       }
       className="window-frame grid h-full grid-rows-[52px_minmax(0,1fr)]"
@@ -254,6 +256,7 @@ function AppView(): React.JSX.Element {
           </main>
         </>
       )}
+      {!rail && <SidebarResizer width={state.settings.sidebarWidth} />}
       <UpdateCard state={state} />
       <StarQuestion accounts={state.githubAccounts} />
       {newProject && <NewProjectDialog state={state} {...newProject} />}

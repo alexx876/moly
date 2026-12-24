@@ -129,6 +129,7 @@ export const rest: Pick<Translation<'ru'>, KeysOf<'rest'>> = {
       title: 'Не удалось показать боковую панель',
       body: 'Остальная часть Moly продолжает работать.'
     },
+    resize: 'Изменить ширину боковой панели',
     boardAll: 'Доска · Все пространства',
     boardAndSpaces: 'Доска и пространства',
     work: 'Доска и чаты',

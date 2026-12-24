@@ -2469,6 +2469,7 @@ export const en = {
       title: 'The sidebar could not be shown',
       body: 'The rest of Moly keeps working.'
     },
+    resize: 'Resize sidebar',
     boardAll: 'Board · All spaces',
     boardAndSpaces: 'Board and spaces',
     work: 'Board and chats',

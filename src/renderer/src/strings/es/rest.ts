@@ -129,6 +129,7 @@ export const rest: Pick<Translation<'es'>, KeysOf<'rest'>> = {
       title: 'No se pudo mostrar la barra lateral',
       body: 'El resto de Moly sigue funcionando.'
     },
+    resize: 'Cambiar el ancho de la barra lateral',
     boardAll: 'Tablero · Todos los espacios',
     boardAndSpaces: 'Tablero y espacios',
     work: 'Tablero y chats',

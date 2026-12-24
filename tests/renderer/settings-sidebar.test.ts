@@ -107,7 +107,8 @@ it('lists the App pages, every space and every project, with the shared row at t
     t('sidebar.work'),
     t('config.title'),
     t('settings.title'),
-    expect.stringContaining('Limits')
+    expect.stringContaining('Limits'),
+    t('settings.aboutVersion', { version: '0.9.42' })
   ])
   expect(document.querySelector(`nav[aria-label="${t('sidebar.label')}"]`)).toBeNull()
   expect(current(nav)).toEqual([t('settings.general')])

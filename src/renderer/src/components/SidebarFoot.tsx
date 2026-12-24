@@ -4,6 +4,7 @@ import { crossfade } from '../page-transition'
 import { currentSpace } from '../space-navigation'
 import { closeSettings, openSettings, useMoly } from '../store'
 import { t } from '../strings/t'
+import { AppVersion } from './AppVersion'
 import { LimitsButton } from './LimitsButton'
 
 export function SidebarFoot({ state }: { state: AppState }): React.JSX.Element {
@@ -45,6 +46,7 @@ export function SidebarFoot({ state }: { state: AppState }): React.JSX.Element {
       </button>
       <span className="ml-auto" />
       {space && <LimitsButton key={space.id} state={state} space={space} />}
+      <AppVersion />
     </div>
   )
 }

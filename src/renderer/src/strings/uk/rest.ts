@@ -127,6 +127,7 @@ export const rest: Pick<Translation<'uk'>, KeysOf<'rest'>> = {
       title: 'Не вдалося показати бічну панель',
       body: 'Решта Moly продовжує працювати.'
     },
+    resize: 'Змінити ширину бічної панелі',
     boardAll: 'Дошка · Усі простори',
     boardAndSpaces: 'Дошка і простори',
     work: 'Дошка та чати',
